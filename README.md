@@ -35,20 +35,72 @@ Downloading a log bundle typically drops dozens of files into a folder in Window
 
 ## Getting started
 
-Prerequisites: Node 20+, Rust stable, Microsoft C++ Build Tools (on Windows).
+### Quick start (prerequisites already installed)
 
 ```bash
+git clone https://github.com/RayEngmark/Log_reader.git
+cd Log_reader
 npm install
-npm run tauri dev       # run in dev mode
-npm run tauri build     # build a release binary + installer
+npm run tauri dev
 ```
 
-Generate a tree of sample logs to exercise the app:
+The first `npm run tauri dev` takes **3-5 minutes** (one-time: downloads ~150 Rust crates and compiles them). Subsequent runs are incremental (3-10 s).
+
+### Full setup on a fresh Windows 11 machine
+
+Run these in PowerShell, then restart the shell so `PATH` picks up `cargo` and `node`:
+
+```powershell
+# 1. Rust toolchain (stable, MSVC)
+winget install --id Rustlang.Rustup -e --accept-source-agreements --accept-package-agreements
+
+# 2. Microsoft C++ Build Tools (required as the Rust linker on Windows)
+winget install --id Microsoft.VisualStudio.2022.BuildTools -e `
+  --accept-source-agreements --accept-package-agreements `
+  --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --add Microsoft.VisualStudio.Component.Windows11SDK.22621"
+
+# 3. Node.js LTS (skip if you already have Node 20+)
+winget install --id OpenJS.NodeJS.LTS -e
+
+# 4. Verify (in a new shell)
+rustc --version
+cargo --version
+node --version
+```
+
+WebView2 runtime is preinstalled on Windows 11. On Windows 10 pre-21H2, install the Evergreen Bootstrapper from https://developer.microsoft.com/microsoft-edge/webview2/ first.
+
+Then clone and run:
+
+```bash
+git clone https://github.com/RayEngmark/Log_reader.git
+cd Log_reader
+npm install
+npm run tauri dev
+```
+
+### Sample data
+
+Generate a realistic dummy logs tree to exercise the app:
 
 ```bash
 node scripts/generate_samples.mjs
 # → %USERPROFILE%\Documents\log-reader-samples
 ```
+
+Inside Log Reader, click **Open Folder…** and pick that path.
+
+### Release build
+
+```bash
+npm run tauri build
+```
+
+Produces:
+- Standalone binary: `src-tauri\target\release\log-reader.exe`
+- NSIS installer: `src-tauri\target\release\bundle\nsis\Log Reader_<version>_x64-setup.exe`
+
+For an MSI too: `npm run tauri build -- --bundles nsis,msi` (Tauri downloads WiX automatically on first run).
 
 ## Project layout
 
