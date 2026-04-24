@@ -1,0 +1,81 @@
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  overflow: hidden;
+}
+
+.header {
+  height: var(--tabbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-1);
+}
+
+.iconBtn {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-2);
+  border-radius: 2px;
+}
+.iconBtn:hover {
+  background: var(--bg-3);
+  color: var(--fg-0);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  color: var(--fg-2);
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 12px;
+  color: var(--fg-1);
+}
+
+.primaryButton {
+  padding: 5px 12px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.primaryButton:hover {
+  background: color-mix(in srgb, var(--accent) 90%, #000);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--fg-2);
+  line-height: 1.4;
+}

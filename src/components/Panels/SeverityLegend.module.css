@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--fg-1);
+  font-size: 12px;
+}
+
+.row:hover {
+  color: var(--fg-0);
+}
+
+.checkbox {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}

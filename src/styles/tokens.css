@@ -1,0 +1,75 @@
+:root,
+:root[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-0: #1e1e1e;   /* main editor background */
+  --bg-1: #252526;   /* sidebar, panels */
+  --bg-2: #2d2d30;   /* toolbar, inactive tabs */
+  --bg-3: #37373d;   /* hover, active tab */
+  --bg-4: #3c3c3c;   /* subtle raised */
+
+  /* Foregrounds */
+  --fg-0: #d4d4d4;   /* primary text */
+  --fg-1: #9d9d9d;   /* secondary */
+  --fg-2: #6e6e6e;   /* tertiary, line numbers */
+  --fg-3: #858585;   /* placeholder */
+
+  /* Accent + state */
+  --accent: #0098ff;
+  --accent-dim: color-mix(in srgb, var(--accent) 25%, var(--bg-0));
+  --focus: var(--accent);
+  --selection: color-mix(in srgb, var(--accent) 40%, transparent);
+
+  /* Borders */
+  --border: #3c3c3c;
+  --border-strong: #4f4f52;
+
+  /* Severity */
+  --sev-error: #f48771;
+  --sev-warn:  #dcdcaa;
+  --sev-info:  #9cdcfe;
+  --sev-debug: #808080;
+  --sev-trace: #606060;
+
+  /* Typography */
+  --font-mono: "Cascadia Mono", "Cascadia Code", "Consolas", "JetBrains Mono", ui-monospace, monospace;
+  --font-ui: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-size-ui: 13px;
+  --font-size-mono: 13px;
+
+  /* Dimensions */
+  --title-h: 32px;
+  --toolbar-h: 32px;
+  --tabbar-h: 28px;
+  --statusbar-h: 22px;
+  --row-h: 18px;
+  --sidebar-w: 260px;
+  --detail-w: 320px;
+
+  /* Match highlight */
+  --match-bg: color-mix(in srgb, #d9cc54 50%, transparent);
+  --match-active-bg: color-mix(in srgb, #d9cc54 90%, transparent);
+  --match-active-fg: #000;
+}
+
+:root[data-theme="light"] {
+  --bg-0: #ffffff;
+  --bg-1: #f3f3f3;
+  --bg-2: #ececec;
+  --bg-3: #e5e5e5;
+  --bg-4: #dddddd;
+  --fg-0: #1e1e1e;
+  --fg-1: #4a4a4a;
+  --fg-2: #888888;
+  --fg-3: #a0a0a0;
+  --accent: #0066cc;
+  --border: #d1d1d1;
+  --border-strong: #b0b0b0;
+  --sev-error: #c73a3a;
+  --sev-warn:  #a57a00;
+  --sev-info:  #1565c0;
+  --sev-debug: #6b6b6b;
+  --sev-trace: #8a8a8a;
+  --match-bg: color-mix(in srgb, #ffd54f 60%, transparent);
+  --match-active-bg: #ffd54f;
+  --match-active-fg: #000;
+}
